@@ -35,9 +35,11 @@ in
 
       ${pkgs.xorriso}/bin/xorriso -osirrox on -indev ${isoImage}/iso/${isoName} -extract / "$SYSROOT"
 
-      chmod -R +w "$TMPDIR"/sysroot
-      mkdir -p "$TMPDIR"/sysroot/var/lib/nix8/
-      cp -r "$1"/* "$TMPDIR"/sysroot/var/lib/nix8/
+      chmod -R +w "$SYSROOT"
+      mkdir -p "$SYSROOT"/var/lib/nix8/
+      mkdir -p "$SYSROOT"/etc/nix8/
+      cp -r "$1"/* "$SYSROOT"/var/lib/nix8/
+      ${pkgs.git}/bin/git clone "$2" "$SYSROOT"/etc/
 
       ${pkgs.xorriso}/bin/xorriso -as mkisofs \
         -iso-level 3 \
@@ -55,9 +57,9 @@ in
         -r \
         --sort-weight 0 / \
         -output "$TMPDIR"/${isoName} \
-        "$TMPDIR"/sysroot
+        "$SYSROOT"
 
-      rm -rf "$TMPDIR"/sysroot
+      rm -rf "$SYSROOT"
 
       rm -f .result
       ln -s "$TMPDIR" .result

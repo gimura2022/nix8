@@ -33,7 +33,7 @@ in
       cp -r "$1"/* "$TMPDIR"/storage/nix8
 
       mkdir -p "$TMPDIR"/repo/nix8
-      ${pkgs.git}/bin/git ls-files | xargs -I{} cp --parents -r "{}" "$TMPDIR"/repo/nix8
+      ${pkgs.git}/bin/git clone "$2" "$TMPDIR"/repo/nix8
 
       echo "run
       mount /dev/sda /
