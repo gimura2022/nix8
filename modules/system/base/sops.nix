@@ -1,10 +1,13 @@
-{ inputs, lib, ... }:
+{ self, inputs, lib, ... }:
 let
   inherit (lib)
     mkOption
     mkEnableOption
     mkIf
     types
+    ;
+  inherit (self.lib.constants)
+    rootDir
     ;
 in
 {
@@ -45,7 +48,7 @@ in
 
       config = mkIf cfg.enable {
         sops = {
-          defaultSopsFile = ./../../../secrets/${systemSecret}.yaml;
+          defaultSopsFile = "${rootDir}/secrets/${systemSecret}.yaml";
           age.keyFile = keyFile;
         };
 

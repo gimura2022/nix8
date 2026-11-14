@@ -15,6 +15,8 @@ in
   };
 
   config.flake.lib.constants = {
+    rootDir = ./../..;
+
     stateVersion = "26.05";
   };
 }

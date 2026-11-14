@@ -1,8 +1,11 @@
-{ lib, ... }:
+{ self, lib, ... }:
 let
   inherit (lib)
     mkForce
     mkImageMediaOverride 
+    ;
+  inherit (self.lib.constants)
+    rootDir
     ;
 in
 {
@@ -13,7 +16,7 @@ in
 
     nix8.ssh.enable = true;
 
-    environment.etc.nix8.source = ./../..;
+    environment.etc.nix8.source = rootDir;
 
     image.baseName = mkForce "nix8-live";
 
