@@ -16,12 +16,7 @@ in
 
       config = mkIf cfg.enable {
         boot.loader = {
-          grub = {
-            enable = true;
-            device = "nodev";
-            efiSupport = true;
-          };
-
+          systemd-boot.enable = true;
           efi.canTouchEfiVariables = true;
         };
       };
