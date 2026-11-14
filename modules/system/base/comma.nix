@@ -6,7 +6,8 @@ let
     ;
 in
 {
-  flake.modules.nixos.comma = { config, ... }:
+  flake.modules.nixos.comma =
+    { config, ... }:
     let
       cfg = config.nix8.comma;
     in

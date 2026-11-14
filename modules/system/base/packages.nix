@@ -6,7 +6,8 @@ let
     ;
 in
 {
-  flake.modules.nixos.packages = { pkgs, config, ... }:
+  flake.modules.nixos.packages =
+    { pkgs, config, ... }:
     let
       cfg = config.nix8.packages;
     in

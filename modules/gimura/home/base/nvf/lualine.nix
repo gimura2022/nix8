@@ -6,7 +6,8 @@ let
     ;
 in
 {
-  flake.modules.homeManager.gimura-nvf-lualine = { config, ... }:
+  flake.modules.homeManager.gimura-nvf-lualine =
+    { config, ... }:
     let
       cfg = config.gimura.nvf.lualine;
     in

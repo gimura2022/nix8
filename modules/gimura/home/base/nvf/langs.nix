@@ -12,7 +12,8 @@ let
     ;
 in
 {
-  flake.modules.homeManager.gimura-nvf-langs = { config, ... }:
+  flake.modules.homeManager.gimura-nvf-langs =
+    { config, ... }:
     let
       cfg = config.gimura.nvf.langs;
     in

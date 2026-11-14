@@ -21,12 +21,14 @@ in
   };
 
   config.flake.lib.gimura.nvf = rec {
-    mkLangHomeModule =
-      langName: indentConf:
-      mkLangHomeModule' { inherit langName indentConf; };
+    mkLangHomeModule = langName: indentConf: mkLangHomeModule' { inherit langName indentConf; };
 
     mkLangHomeModule' =
-      { langName, lspName ? langName, indentConf }:
+      {
+        langName,
+        lspName ? langName,
+        indentConf,
+      }:
       {
         imports = [
           (mkLspHomeModule lspName)
@@ -37,26 +39,28 @@ in
     mkIndentHomeModule =
       { langName, indentConf }:
       {
-        programs.nvf.settings.vim.autocmds = [{
-          event = [ "FileType" ];
-          pattern = [ langName ];
+        programs.nvf.settings.vim.autocmds = [
+          {
+            event = [ "FileType" ];
+            pattern = [ langName ];
 
-          callback =
-          let
-            inherit (indentConf)
-              tabstop
-              shiftwidth
-              expandtab
-              ;
-          in
-          mkLuaInline ''
-            function()
-              vim.bo.tabstop = ${toString tabstop}
-              vim.bo.shiftwidth = ${toString shiftwidth}
-              vim.bo.expandtab = ${boolToString expandtab}
-            end
-          '';
-        }];
+            callback =
+              let
+                inherit (indentConf)
+                  tabstop
+                  shiftwidth
+                  expandtab
+                  ;
+              in
+              mkLuaInline ''
+                function()
+                  vim.bo.tabstop = ${toString tabstop}
+                  vim.bo.shiftwidth = ${toString shiftwidth}
+                  vim.bo.expandtab = ${boolToString expandtab}
+                end
+              '';
+          }
+        ];
       };
 
     hugeIndent = mkIndentConf {
@@ -75,15 +79,17 @@ in
     };
 
     mkIndentConf =
-      { tabstop, shiftwidth ? tabstop, expandtab ? false }:
+      {
+        tabstop,
+        shiftwidth ? tabstop,
+        expandtab ? false,
+      }:
       {
         inherit tabstop shiftwidth expandtab;
       };
 
-    mkLspHomeModule =
-      lspName:
-      {
-        programs.nvf.settings.vim.languages.${lspName}.enable = true;
-      };
+    mkLspHomeModule = lspName: {
+      programs.nvf.settings.vim.languages.${lspName}.enable = true;
+    };
   };
 }

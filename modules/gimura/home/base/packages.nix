@@ -6,7 +6,8 @@ let
     ;
 in
 {
-  flake.modules.homeManager.gimura-packages = { pkgs, config, ... }:
+  flake.modules.homeManager.gimura-packages =
+    { pkgs, config, ... }:
     let
       cfg = config.gimura.packages;
     in

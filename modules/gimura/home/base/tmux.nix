@@ -6,7 +6,8 @@ let
     ;
 in
 {
-  flake.modules.homeManager.gimura-tmux = { pkgs, config, ... }:
+  flake.modules.homeManager.gimura-tmux =
+    { pkgs, config, ... }:
     let
       cfg = config.gimura.tmux;
     in

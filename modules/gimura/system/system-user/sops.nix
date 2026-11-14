@@ -6,7 +6,8 @@ let
     ;
 in
 {
-  flake.modules.nixos.gimura-sops = { config, ... }:
+  flake.modules.nixos.gimura-sops =
+    { config, ... }:
     let
       cfg = config.gimura.sops;
     in

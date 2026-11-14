@@ -6,7 +6,8 @@ let
     ;
 in
 {
-  flake.modules.nixos.ssh = { config, ... }:
+  flake.modules.nixos.ssh =
+    { config, ... }:
     let
       cfg = config.nix8.ssh;
     in

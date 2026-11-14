@@ -6,7 +6,8 @@ let
     ;
 in
 {
-  flake.modules.homeManager.gimura-nvf-nvimtree = { config, ... }:
+  flake.modules.homeManager.gimura-nvf-nvimtree =
+    { config, ... }:
     let
       cfg = config.gimura.nvf.nvimtree;
     in

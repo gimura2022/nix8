@@ -1,4 +1,9 @@
-{ self, inputs, lib, ... }:
+{
+  self,
+  inputs,
+  lib,
+  ...
+}:
 let
   inherit (lib)
     mkEnableOption
@@ -7,7 +12,8 @@ let
     ;
 in
 {
-  flake.modules.homeManager.gimura-nvf = { config, ... }:
+  flake.modules.homeManager.gimura-nvf =
+    { config, ... }:
     let
       cfg = config.gimura.nvf;
     in

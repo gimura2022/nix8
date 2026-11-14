@@ -30,7 +30,7 @@ in
     in
     pkgs.writeShellScriptBin "iso-build-wrapper" ''
       TMPDIR=$(mktemp -d)
-      
+
       SYSROOT="$TMPDIR"/sysroot
 
       ${pkgs.xorriso}/bin/xorriso -osirrox on -indev ${isoImage}/iso/${isoName} -extract / "$SYSROOT"
