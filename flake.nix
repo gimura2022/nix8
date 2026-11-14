@@ -41,6 +41,7 @@
     };
 
     nvf.url = "github:notashelf/nvf";
+    preservation.url = "github:nix-community/preservation";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";

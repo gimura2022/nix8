@@ -9,18 +9,15 @@ let
 in
 {
   flake.nixosConfigurations.gimura-iso = nixosSystem {
-    modules = [
-      self.modules.nixos.base
-      self.modules.nixos.iso
+    modules = with self.modules.nixos; [
+      base
+      iso
+
+      gimura-base
+      gimura-system-user
 
       {
         nix8.base.hostName = "nixos-iso";
-      }
-
-      self.modules.nixos.gimura-base
-      self.modules.nixos.gimura-system-user
-
-      {
         gimura.sops.enable = false;
 
         users.users.gimura.password = "1111";

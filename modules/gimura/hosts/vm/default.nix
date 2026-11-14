@@ -9,15 +9,15 @@ let
 in
 {
   flake.nixosConfigurations.gimura-vm = nixosSystem {
-    modules = [
-      self.modules.nixos.base
+    modules = with self.modules.nixos; [
+      base
+
+      gimura-base
+      gimura-system-user
 
       {
         nix8.base.hostName = "nixos-vm";
       }
-
-      self.modules.nixos.gimura-base
-      self.modules.nixos.gimura-system-user
 
       ./_hardware.nix
     ];
