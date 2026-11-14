@@ -1,0 +1,7 @@
+keys:
+  - &gimura-system age16fgycrp4dl45nrurc2av4mwnp48skr3c36ym0j6an0c4g4qlwdhs0gs2f8
+creation_rules:
+  - path_regex: secrets/gimura-system.yaml$
+    key_groups:
+    - age:
+      - *gimura-system

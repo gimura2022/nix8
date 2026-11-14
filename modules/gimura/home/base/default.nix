@@ -1,0 +1,30 @@
+{ self, lib, ... }:
+let
+  inherit (lib)
+    mkDefault
+    ;
+  inherit (self.lib)
+    mkDefaultHomeModule
+    ;
+in
+{
+  flake.modules.homeManager.gimura-base = {
+    imports = with self.modules.homeManager; [
+      gimura-zsh
+      gimura-git
+      gimura-nvf
+      gimura-tmux
+      gimura-packages
+
+      (mkDefaultHomeModule "gimura")
+    ];
+
+    gimura = {
+      zsh.enable = mkDefault true;
+      git.enable = mkDefault true;
+      nvf.enable = mkDefault true;
+      tmux.enable = mkDefault true;
+      packages.enable = mkDefault true;
+    };
+  };
+}
