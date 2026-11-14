@@ -39,7 +39,7 @@ in
       mkdir -p "$SYSROOT"/var/lib/nix8/
       mkdir -p "$SYSROOT"/etc/nix8/
       cp -r "$1"/* "$SYSROOT"/var/lib/nix8/
-      ${pkgs.git}/bin/git clone "$2" "$SYSROOT"/etc/
+      ${pkgs.git}/bin/git clone "$2" "$SYSROOT"/etc/nix8/
 
       ${pkgs.xorriso}/bin/xorriso -as mkisofs \
         -iso-level 3 \
