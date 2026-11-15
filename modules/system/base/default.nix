@@ -57,6 +57,8 @@ in
           packages.enable = mkDefault true;
         };
 
+        time.timeZone = "Europe/Moscow";
+
         users.mutableUsers = false;
 
         networking = { inherit (cfg) hostName; };
