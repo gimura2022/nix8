@@ -16,7 +16,7 @@
       };
 
       disk = {
-        disk1 = {
+        one = {
           device = "/dev/sda";
           type = "disk";
 
@@ -51,8 +51,7 @@
                 };
               };
 
-              root = {
-                name = "root1";
+              primary = {
                 size = "100%";
 
                 content = {
@@ -64,15 +63,14 @@
           };
         };
 
-        disk2 = {
+        two = {
           device = "/dev/sdb";
           type = "disk";
 
           content = {
             type = "gpt";
 
-            partitions.root = {
-              name = "root2";
+            partitions.primary = {
               size = "100%";
 
               content = {
@@ -88,7 +86,7 @@
         type = "lvm_vg";
 
         lvs.root = {
-          size = "100%FREE";
+          size = "100%";
 
           content = {
             type = "btrfs";
