@@ -27,6 +27,18 @@
                 attributes = [ 0 ];
               };
 
+              esp = {
+                size = "500M";
+                type = "EF00";
+
+                content = {
+                  type = "filesystem";
+                  format = "vfat";
+                  mountpoint = "/boot";
+                  mountOptions = [ "umask=0077" ];
+                };
+              };
+
               swap = {
                 size = "32G";
 
