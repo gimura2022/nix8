@@ -24,7 +24,6 @@
               boot = {
                 size = "1M";
                 type = "EF02";
-                attributes = [ 0 ];
               };
 
               esp = {
@@ -67,12 +66,19 @@
           content = {
             type = "gpt";
 
-            partitions.primary = {
-              size = "100%";
+            partitions = {
+              boot = {
+                size = "1M";
+                type = "EF02";
+              };
 
-              content = {
-                type = "lvm_pv";
-                vg = "pool";
+              primary = {
+                size = "100%";
+
+                content = {
+                  type = "lvm_pv";
+                  vg = "pool";
+                };
               };
             };
           };
