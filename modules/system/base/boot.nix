@@ -33,6 +33,9 @@ in
         boot.loader = {
           grub = {
             enable = true;
+
+            efiSupport = true;
+            efiInstallAsRemovable = true;
           } // optionalAttrs cfg.uefi {
             device = "nodev";
           };
