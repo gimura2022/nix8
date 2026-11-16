@@ -33,9 +33,8 @@ in
 
       config = mkIf cfg.enable {
         services.zapret-discord-youtube = {
-          inherit (cfg) config;
-
           enable = true;
+          configName = cfg.config;
         };
       };
     };
