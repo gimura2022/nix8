@@ -9,10 +9,7 @@
       nodev."/" = {
         fsType = "tmpfs";
 
-        mountOptions = [
-          "size=25%"
-          "mode=755"
-        ];
+        mountOptions = [ "size=25%" "mode=755" ];
       };
 
       disk = {
@@ -24,14 +21,7 @@
             type = "gpt";
 
             partitions = {
-              boot = {
-                name = "boot";
-                size = "1M";
-                type = "EF02";
-              };
-
-              esp = {
-                name = "ESP";
+              ESP = {
                 size = "500M";
                 type = "EF00";
 
@@ -39,6 +29,7 @@
                   type = "filesystem";
                   format = "vfat";
                   mountpoint = "/boot";
+                  mountOptions = [ "umask=0077" ];
                 };
               };
 
