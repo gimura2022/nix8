@@ -1,8 +1,11 @@
 { lib, ... }:
 let
   inherit (lib)
+    mkOption
     mkEnableOption
     mkIf
+    optionalAttrs
+    types
     ;
 in
 {
@@ -12,12 +15,29 @@ in
       cfg = config.nix8.boot;
     in
     {
-      options.nix8.boot.enable = mkEnableOption "boot";
+      options.nix8.boot = {
+        enable = mkEnableOption "boot";
+
+        uefi = mkOption {
+          type = types.bool;
+
+          description = ''
+            Whether to setup bootloader for uefi.
+          '';
+
+          default = false;
+        };
+      };
 
       config = mkIf cfg.enable {
         boot.loader = {
-          systemd-boot.enable = true;
-          efi.canTouchEfiVariables = true;
+          grub = {
+            enable = true;
+          } // optionalAttrs cfg.uefi {
+            device = "nodev";
+          };
+
+          efi.canTouchEfiVariables = cfg.uefi;
         };
       };
     };

@@ -17,7 +17,10 @@ in
       gimura-system-user
 
       {
-        nix8.base.hostName = "nixos-vm";
+        nix8 = {
+          base.hostName = "nixos-vm";
+          boot.uefi = true;
+        };
       }
 
       ./_hardware.nix
