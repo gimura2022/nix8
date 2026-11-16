@@ -11,6 +11,7 @@ in
   flake.nixosConfigurations.gimura-iso = nixosSystem {
     modules = with self.modules.nixos; [
       base
+      russia
       iso
 
       gimura-base

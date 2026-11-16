@@ -8,6 +8,7 @@ in
   flake.nixosConfigurations.gimura-server = nixosSystem {
     modules = with self.modules.nixos; [
       base
+      russia
       disk
 
       gimura-base
