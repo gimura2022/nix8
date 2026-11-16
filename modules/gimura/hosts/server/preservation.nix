@@ -5,6 +5,7 @@
     preserveAt."/persistent" = {
       directories = [
         "/etc/nix8"
+        "/var/lib/nix8"
 
         {
           directory = "/var/lib/nixos";
