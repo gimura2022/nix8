@@ -11,14 +11,23 @@ in
   flake.nixosConfigurations.gimura-vm = nixosSystem {
     modules = with self.modules.nixos; [
       base
-      vm
       russia
+      vm
 
       gimura-base
       gimura-system-user
 
       {
-        nix8.base.hostName = "nixos-vm";
+        nix8 = {
+          base = {
+            enable = true;
+
+            hostName = "nixos-vm";
+          };
+
+          russia.enable = true;
+          vm.enable = true;
+        };
       }
 
       ./_hardware.nix

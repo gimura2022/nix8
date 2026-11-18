@@ -19,9 +19,14 @@ in
 
       {
         nix8 = {
-          ssh.enable = true;
+          base = {
+            enable = true;
 
-          base.hostName = "nixos-server";
+            hostName = "nixos-server";
+          };
+
+          ssh.enable = true;
+          russia.enable = true;
         };
       }
 

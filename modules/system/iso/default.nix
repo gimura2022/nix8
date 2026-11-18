@@ -1,7 +1,9 @@
 { lib, ... }:
 let
   inherit (lib)
+    mkEnableOption
     mkForce
+    mkIf
     mkImageMediaOverride
     ;
 in
@@ -13,37 +15,44 @@ in
       modulesPath,
       ...
     }:
+    let
+      cfg = config.nix8.iso;
+    in
     {
       imports = [
         "${modulesPath}/installer/cd-dvd/iso-image.nix"
       ];
 
-      nix8.ssh.enable = true;
+      options.nix8.iso.enable = mkEnableOption "iso";
 
-      image.baseName = mkForce "nix8-live";
+      config = mkIf cfg.enable {
+        nix8.ssh.enable = true;
 
-      isoImage = {
-        makeEfiBootable = true;
-        makeUsbBootable = true;
-      };
+        image.baseName = mkForce "nix8-live";
 
-      fileSystems = mkImageMediaOverride config.lib.isoFileSystems;
+        isoImage = {
+          makeEfiBootable = true;
+          makeUsbBootable = true;
+        };
 
-      hardware.enableAllHardware = true;
+        fileSystems = mkImageMediaOverride config.lib.isoFileSystems;
 
-      boot = {
-        loader.grub.memtest86.enable = true;
+        hardware.enableAllHardware = true;
 
-        kernelPackages = pkgs.linuxPackages_latest;
-        supportedFilesystems = mkForce [
-          "btrfs"
-          "reiserfs"
-          "vfat"
-          "f2fs"
-          "xfs"
-          "ntfs"
-          "cifs"
-        ];
+        boot = {
+          loader.grub.memtest86.enable = true;
+
+          kernelPackages = pkgs.linuxPackages_latest;
+          supportedFilesystems = mkForce [
+            "btrfs"
+            "reiserfs"
+            "vfat"
+            "f2fs"
+            "xfs"
+            "ntfs"
+            "cifs"
+          ];
+        };
       };
     };
 }
