@@ -30,17 +30,13 @@ in
       };
 
       config = mkIf cfg.enable {
-        boot.loader = {
-          grub = {
-            enable = true;
+        boot.loader.grub = {
+          enable = true;
 
-            efiSupport = true;
-            efiInstallAsRemovable = true;
-          } // optionalAttrs cfg.uefi {
-            device = "nodev";
-          };
-
-          efi.canTouchEfiVariables = cfg.uefi;
+          efiSupport = true;
+          efiInstallAsRemovable = true;
+        } // optionalAttrs cfg.uefi {
+          device = "nodev";
         };
       };
     };
