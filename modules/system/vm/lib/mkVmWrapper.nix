@@ -48,6 +48,6 @@ in
       echo "$TMPDIR"
       echo "Disk image with secrets was generated successfuly"
 
-      exec ${configuration.config.system.build.vm}/bin/run-nixos-vm-vm
+      exec ${configuration.config.system.build.vm}/bin/run-nixos-vm-vm -nic user,hostfwd=tcp::60022-:22
     '';
 }
