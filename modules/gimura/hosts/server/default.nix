@@ -15,7 +15,6 @@ in
       gimura-system-user
 
       gimura-server-disko
-      gimura-server-preservation
 
       {
         nix8 = {

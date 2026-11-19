@@ -1,7 +1,17 @@
-{ inputs, ... }:
+{ self, inputs, lib, ... }:
+let
+  inherit (lib)
+    mkDefault
+    ;
+in
 {
-  flake.modules.nixos.disk.imports = [
-    inputs.disko.nixosModules.disko
-    inputs.preservation.nixosModules.default
-  ];
+  flake.modules.nixos.disk = {
+    imports = with self.modules.nixos; [
+      inputs.disko.nixosModules.disko
+
+      preservation
+    ];
+
+    nix8.preservation.enable = mkDefault true;
+  };
 }
