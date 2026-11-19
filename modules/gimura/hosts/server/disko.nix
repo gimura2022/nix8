@@ -66,19 +66,12 @@
           content = {
             type = "gpt";
 
-            partitions = {
-              boot = {
-                size = "1M";
-                type = "EF02";
-              };
+            partitions.primary = {
+              size = "100%";
 
-              primary = {
-                size = "100%";
-
-                content = {
-                  type = "lvm_pv";
-                  vg = "pool";
-                };
+              content = {
+                type = "lvm_pv";
+                vg = "pool";
               };
             };
           };
