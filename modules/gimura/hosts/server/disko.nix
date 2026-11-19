@@ -9,7 +9,10 @@
       nodev."/" = {
         fsType = "tmpfs";
 
-        mountOptions = [ "size=25%" "mode=755" ];
+        mountOptions = [
+          "size=25%"
+          "mode=755"
+        ];
       };
 
       disk = {
@@ -87,15 +90,21 @@
           content = {
             type = "btrfs";
             extraArgs = [ "-f" ];
-            
+
             subvolumes = {
               "/persistent" = {
-                mountOptions = ["subvol=persistent" "noatime"];
+                mountOptions = [
+                  "subvol=persistent"
+                  "noatime"
+                ];
                 mountpoint = "/persistent";
               };
 
               "/nix" = {
-                mountOptions = ["subvol=nix" "noatime"];
+                mountOptions = [
+                  "subvol=nix"
+                  "noatime"
+                ];
                 mountpoint = "/nix";
               };
             };

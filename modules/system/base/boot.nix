@@ -35,7 +35,8 @@ in
 
           efiSupport = true;
           efiInstallAsRemovable = true;
-        } // optionalAttrs cfg.uefi {
+        }
+        // optionalAttrs cfg.uefi {
           device = "nodev";
         };
       };

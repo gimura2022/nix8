@@ -7,7 +7,8 @@ let
     ;
 in
 {
-  flake.modules.nixos.russia = { config, ... }:
+  flake.modules.nixos.russia =
+    { config, ... }:
     let
       cfg = config.nix8.russia;
     in

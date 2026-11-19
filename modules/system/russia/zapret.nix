@@ -8,7 +8,8 @@ let
     ;
 in
 {
-  flake.modules.nixos.zapret = { config, ... }:
+  flake.modules.nixos.zapret =
+    { config, ... }:
     let
       cfg = config.nix8.zapret;
     in
