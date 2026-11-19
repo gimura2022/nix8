@@ -23,8 +23,15 @@ in
           systemSecret = "gimura-system";
         };
 
-        sops.secrets.gimura-password.neededForUsers = true;
-        users.users.gimura.hashedPasswordFile = config.sops.secrets.gimura-password.path;
+        sops.secrets = {
+          gimura-password.neededForUsers = true;
+          root-password.neededForUsers = true;
+        };
+
+        users.users = {
+          gimura.hashedPasswordFile = config.sops.secrets.gimura-password.path;
+          root.hashedPasswordFile = config.sops.secrets.root-password.path;
+        };
       };
     };
 }
