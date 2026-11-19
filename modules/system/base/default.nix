@@ -2,9 +2,7 @@
 let
   inherit (lib)
     mkOption
-    mkEnableOption
     mkDefault
-    mkIf
     types
     ;
   inherit (self.lib.constants)
@@ -31,25 +29,21 @@ in
         packages
       ];
 
-      options.nix8.base = {
-        enable = mkEnableOption "base";
+      options.nix8.base.hostName = mkOption {
+        type = types.str;
 
-        hostName = mkOption {
-          type = types.str;
+        description = ''
+          Hostname for system, you must set hostname for configuration.
+        '';
 
-          description = ''
-            Hostname for system, you must set hostname for configuration.
-          '';
+        default = throw ''
+          System hostname is not set.
 
-          default = throw ''
-            System hostname is not set.
-
-            Please set `nix8.base.hostName' to build system configuration.
-          '';
-        };
+          Please set `nix8.base.hostName' to build system configuration.
+        '';
       };
 
-      config = mkIf cfg.enable {
+      config = {
         nix8 = {
           boot.enable = mkDefault true;
           nix.enable = mkDefault true;

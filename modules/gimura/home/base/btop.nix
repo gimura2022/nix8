@@ -6,7 +6,8 @@ let
     ;
 in
 {
-  flake.modules.homeManager.gimura-btop = { config, ... }:
+  flake.modules.homeManager.gimura-btop =
+    { config, ... }:
     let
       cfg = config.gimura.btop;
     in

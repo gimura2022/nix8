@@ -18,16 +18,7 @@ in
       gimura-system-user
 
       {
-        nix8 = {
-          base = {
-            enable = true;
-
-            hostName = "nixos-iso";
-          };
-
-          russia.enable = true;
-          iso.enable = true;
-        };
+        nix8.base.hostName = "nixos-iso";
 
         gimura.sops.enable = false;
 

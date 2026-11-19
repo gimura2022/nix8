@@ -18,16 +18,7 @@ in
       gimura-system-user
 
       {
-        nix8 = {
-          base = {
-            enable = true;
-
-            hostName = "nixos-vm";
-          };
-
-          russia.enable = true;
-          vm.enable = true;
-        };
+        nix8.base.hostName = "nixos-vm";
       }
 
       ./_hardware.nix
