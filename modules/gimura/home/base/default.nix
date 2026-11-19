@@ -15,6 +15,7 @@ in
       gimura-nvf
       gimura-tmux
       gimura-packages
+      gimura-btop
 
       (mkDefaultHomeModule "gimura")
     ];
@@ -25,6 +26,7 @@ in
       nvf.enable = mkDefault true;
       tmux.enable = mkDefault true;
       packages.enable = mkDefault true;
+      btop.enable = mkDefault true;
     };
   };
 }
