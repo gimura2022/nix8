@@ -10,12 +10,14 @@ in
       gimura-sops
       gimura-stylix
       gimura-passwords
+      gimura-ssh
     ];
 
     gimura = {
       stylix.enable = mkDefault true;
       sops.enable = mkDefault true;
       passwords.enable = mkDefault true;
+      ssh.enable = mkDefault true;
 
       base.isWheel = true;
     };
