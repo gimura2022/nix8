@@ -15,7 +15,15 @@ in
       options.nix8.ssh.enable = mkEnableOption "ssh";
 
       config = mkIf cfg.enable {
-        services.openssh.enable = true;
+        services.openssh = {
+          enable = true;
+          openFirewall = true;
+
+          settings = {
+            PasswordAuthentication = false;
+            PermitRootLogin = "no";
+          };
+        };
       };
     };
 }
