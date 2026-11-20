@@ -7,7 +7,7 @@ let
 in
 {
   flake.modules.nixos.git =
-    { config, ... }:
+    { pkgs, config, ... }:
     let
       cfg = config.nix8.git;
     in
@@ -26,8 +26,11 @@ in
         users.git = {
           isSystemUser = true;
 
+          description = "git user";
+
           home = "/srv/git";
           group = "git";
+          shell = "${pkgs.git}/bin/git-shell";
 
           openssh.authorizedKeys.keys = cfg.authorizedKeys;
         };
