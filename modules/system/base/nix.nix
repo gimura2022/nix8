@@ -7,7 +7,7 @@ let
 in
 {
   flake.modules.nixos.nix =
-    { config, ... }:
+    { pkgs, config, ... }:
     let
       cfg = config.nix8.nix;
     in
@@ -30,6 +30,9 @@ in
             dates = "weekly";
             options = "--delete-older-than 5d";
           };
+
+          channel.enable = false;
+          nixPath = [ "nixpkgs=${pkgs.path}" ];
         };
       };
     };
