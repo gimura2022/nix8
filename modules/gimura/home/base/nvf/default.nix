@@ -23,6 +23,7 @@ in
 
         gimura-nvf-nvimtree
         gimura-nvf-langs
+        gimura-nvf-devicons
       ];
 
       options.gimura.nvf.enable = mkEnableOption "gimura nvf";
@@ -31,6 +32,7 @@ in
         gimura.nvf = {
           nvimtree.enable = mkDefault true;
           langs.enable = mkDefault true;
+          devicons.enable = mkDefault true;
         };
 
         programs = {
