@@ -1,5 +1,8 @@
-{ self, inputs, ... }:
+{ self, inputs, lib, ... }:
 let
+  inherit (lib)
+    mkForce
+    ;
   inherit (inputs.nixpkgs.lib)
     nixosSystem
     ;
@@ -23,6 +26,8 @@ in
           ssh.enable = true;
           preservation.enable = false;
         };
+
+        nix.gc.automatic = mkForce false;
       }
 
       ./_hardware.nix
