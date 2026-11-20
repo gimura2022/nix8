@@ -6,7 +6,8 @@ let
     ;
 in
 {
-  flake.modules.nixos.preservation = { config, ... }:
+  flake.modules.nixos.preservation =
+    { config, ... }:
     let
       cfg = config.nix8.preservation;
     in
