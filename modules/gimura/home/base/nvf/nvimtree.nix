@@ -19,6 +19,11 @@ in
           filetree.nvimTree = {
             enable = true;
             openOnSetup = false;
+
+            setupOpts.git = {
+              enable = true;
+              ignore = false;
+            };
           };
 
           keymaps = [
