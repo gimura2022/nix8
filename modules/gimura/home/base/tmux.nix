@@ -21,28 +21,20 @@ in
           tmux = {
             enable = true;
 
-            plugins = with pkgs; [
-              tmuxPlugins.cpu
-              tmuxPlugins.battery
-            ];
-
+            escapeTime = 0;
             keyMode = "vi";
-            terminal = "screen-256color";
+            historyLimit = 8192;
+            baseIndex = 1;
+
+            plugins = with pkgs.tmuxPlugins; [
+              cpu
+              battery
+            ];
 
             extraConfig = ''
               unbind -a -T root
 
-              set -s escape-time 0
               set -g pane-border-lines double
-              set -g base-index 1
-              setw -g pane-base-index 1
-
-              set -g mouse on
-              set -ga terminal-overrides ',*256color*:smcup@:rmcup@'
-
-              set -g history-limit 2000
-
-              bind -n M-r source-file ~/.config/tmux/tmux.conf \; display "config reloaded"
 
               bind -n M-d detach-client
 
