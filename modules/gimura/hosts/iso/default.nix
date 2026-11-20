@@ -20,7 +20,10 @@ in
       {
         nix8.base.hostName = "nixos-iso";
 
-        gimura.sops.enable = false;
+        gimura = {
+          sops.enable = false;
+          passwords.enable = false;
+        };
 
         users.users.gimura.password = "1111";
       }
