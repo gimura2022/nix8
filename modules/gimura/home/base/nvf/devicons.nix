@@ -6,7 +6,7 @@ let
     ;
 in
 {
-  flake.modules.nixos.gimura-nvf-devicons =
+  flake.modules.homeManager.gimura-nvf-devicons =
     { config, ... }:
     let
       cfg = config.gimura.nvf.devicons;
