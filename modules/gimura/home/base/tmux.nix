@@ -36,7 +36,9 @@ in
               unbind -a -T root
 
               set -g pane-border-lines double
+
               set -ga terminal-overrides ',*256color*:smcup@:rmcup@'
+              set -as terminal-features ",*:RGB"
 
               bind -n M-d detach-client
 
