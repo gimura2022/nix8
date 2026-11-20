@@ -1,20 +1,6 @@
 {
   flake.modules.nixos.gimura-server-disko = {
-    fileSystems = {
-      "/nix".neededForBoot = true;
-      "/persistent".neededForBoot = true;
-    };
-
     disko.devices = {
-      nodev."/" = {
-        fsType = "tmpfs";
-
-        mountOptions = [
-          "size=25%"
-          "mode=755"
-        ];
-      };
-
       disk = {
         one = {
           device = "/dev/sda";
@@ -97,24 +83,7 @@
           content = {
             type = "btrfs";
             extraArgs = [ "-f" ];
-
-            subvolumes = {
-              "/persistent" = {
-                mountOptions = [
-                  "subvol=persistent"
-                  "noatime"
-                ];
-                mountpoint = "/persistent";
-              };
-
-              "/nix" = {
-                mountOptions = [
-                  "subvol=nix"
-                  "noatime"
-                ];
-                mountpoint = "/nix";
-              };
-            };
+            mountpoint = "/";
           };
         };
       };

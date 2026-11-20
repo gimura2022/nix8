@@ -21,6 +21,7 @@ in
           base.hostName = "nixos-server";
 
           ssh.enable = true;
+          preservation.enable = false;
         };
       }
 
