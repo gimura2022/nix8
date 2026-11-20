@@ -23,7 +23,6 @@ in
 
         gimura-nvf-nvimtree
         gimura-nvf-langs
-        gimura-nvf-lualine
       ];
 
       options.gimura.nvf.enable = mkEnableOption "gimura nvf";
@@ -32,7 +31,6 @@ in
         gimura.nvf = {
           nvimtree.enable = mkDefault true;
           langs.enable = mkDefault true;
-          lualine.enable = mkDefault true;
         };
 
         programs = {
