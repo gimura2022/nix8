@@ -9,11 +9,13 @@ in
     imports = with self.modules.nixos; [
       gimura-sops
       gimura-stylix
+      gimura-passwords
     ];
 
     gimura = {
       stylix.enable = mkDefault true;
       sops.enable = mkDefault true;
+      passwords.enable = mkDefault true;
 
       base.isWheel = true;
     };
