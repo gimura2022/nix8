@@ -25,6 +25,7 @@ in
             keyMode = "vi";
             historyLimit = 8192;
             baseIndex = 1;
+            terminal = "screen-256color";
 
             plugins = with pkgs.tmuxPlugins; [
               cpu
