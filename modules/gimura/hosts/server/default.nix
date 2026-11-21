@@ -22,6 +22,7 @@ in
       gimura-system-user
 
       gimura-server-disko
+      gimura-server-ftp
 
       {
         nix8 = {
