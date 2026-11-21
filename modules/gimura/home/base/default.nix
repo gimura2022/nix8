@@ -16,6 +16,8 @@ in
       gimura-tmux
       gimura-packages
       gimura-btop
+      gimura-sops
+      gimura-ssh
 
       (mkDefaultHomeModule "gimura")
     ];
@@ -27,6 +29,8 @@ in
       tmux.enable = mkDefault true;
       packages.enable = mkDefault true;
       btop.enable = mkDefault true;
+      sops.enable = mkDefault true;
+      ssh.enable = mkDefault true;
     };
   };
 }
