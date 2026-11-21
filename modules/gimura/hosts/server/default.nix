@@ -34,6 +34,8 @@ in
         };
 
         nix.gc.automatic = mkForce false;
+
+        networking.firewall.allowedTCPPorts = [ 8000 ];
       }
 
       ./_hardware.nix
