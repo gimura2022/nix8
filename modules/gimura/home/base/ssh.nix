@@ -25,7 +25,7 @@ in
 
           activation.gimura-setup-ssh-private-key = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
             mkdir -p /home/gimura/.ssh
-            ln -s ${config.sops.secrets.gimura-ssh-private.path} /home/gimura/.ssh/id_ed25519
+            ln -sf ${config.sops.secrets.gimura-ssh-private.path} /home/gimura/.ssh/id_ed25519
           '';
         };
       };
