@@ -17,6 +17,7 @@ in
       imports = with self.modules.nixos; [
         gimura-zsh
         gimura-networking
+        gimura-ssh
       ];
 
       options.gimura.base.isWheel = mkOption {
@@ -39,6 +40,7 @@ in
         gimura = {
           zsh.enable = mkDefault true;
           networking.enable = mkDefault true;
+          ssh.enable = mkDefault true;
         };
 
         users.users.gimura = {
