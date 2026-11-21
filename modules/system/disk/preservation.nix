@@ -22,7 +22,7 @@ in
         preservation = {
           enable = true;
 
-          preserveAt."/persistent" = {
+          preserveAt."/per/data" = {
             directories = [
               "/etc/nix8"
               "/var/lib/nix8"
