@@ -25,7 +25,6 @@ in
         home
         sops
         ssh
-        comma
         packages
       ];
 
@@ -53,7 +52,6 @@ in
           home.enable = mkDefault false;
           sops.enable = mkDefault false;
           ssh.enable = mkDefault false;
-          comma.enable = mkDefault true;
           packages.enable = mkDefault true;
         };
 

@@ -16,6 +16,7 @@ in
       gimura-packages
       gimura-btop
       gimura-ssh
+      gimura-comma
     ];
 
     nix8.base.username = "gimura";
@@ -28,6 +29,7 @@ in
       packages.enable = mkDefault true;
       btop.enable = mkDefault true;
       ssh.enable = mkDefault true;
+      comma.enable = mkDefault true;
     };
   };
 }

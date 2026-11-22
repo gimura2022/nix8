@@ -6,17 +6,17 @@ let
     ;
 in
 {
-  flake.modules.nixos.comma =
+  flake.modules.homeManager.gimura-comma =
     { config, ... }:
     let
-      cfg = config.nix8.comma;
+      cfg = config.gimura.comma;
     in
     {
       imports = [
-        inputs.nix-index-database.nixosModules.default
+        inputs.nix-index-database.homeModules.default
       ];
 
-      options.nix8.comma.enable = mkEnableOption "comma";
+      options.gimura.comma.enable = mkEnableOption "gimura comma";
 
       config = mkIf cfg.enable {
         programs.nix-index-database.comma.enable = true;
