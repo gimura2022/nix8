@@ -20,7 +20,11 @@ in
 
       config = mkMerge [
         (mkIf cfg.enable {
-          nix.settings.extra-trusted-public-keys = [ nixPublicKey ];
+          nix.settings = {
+            extra-trusted-public-keys = [ nixPublicKey ];
+
+            trusted-users = [ "gimura" ];
+          };
         })
         (mkIf config.gimura.sops.enable {
           sops.secrets.gimura-nix-priv-key = { };
