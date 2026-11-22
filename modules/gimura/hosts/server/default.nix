@@ -6,9 +6,6 @@ let
   inherit (inputs.nixpkgs.lib)
     nixosSystem
     ;
-  inherit (self.lib.gimura.constants)
-    sshPublicKey
-    ;
 in
 {
   flake.nixosConfigurations.gimura-server = nixosSystem {
@@ -16,19 +13,15 @@ in
       base
       russia
       server
-      git
 
       gimura-base
       gimura-system-user
 
       gimura-server-disk
+      gimura-server-git
 
       {
-        nix8 = {
-          base.hostName = "nixos-server";
-
-          git.authorizedKeys = [ sshPublicKey ];
-        };
+        nix8.base.hostName = "nixos-server";
 
         nix.gc.automatic = mkForce false;
 
