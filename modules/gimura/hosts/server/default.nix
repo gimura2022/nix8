@@ -1,8 +1,5 @@
-{ self, inputs, lib, ... }:
+{ self, inputs, ... }:
 let
-  inherit (lib)
-    mkForce
-    ;
   inherit (inputs.nixpkgs.lib)
     nixosSystem
     ;
@@ -19,11 +16,10 @@ in
 
       gimura-server-disk
       gimura-server-git
+      gimura-server-nix-cache
 
       {
         nix8.base.hostName = "nixos-server";
-
-        nix.gc.automatic = mkForce false;
 
         networking.firewall.allowedTCPPorts = [ 8000 ];
       }
