@@ -19,6 +19,7 @@ in
           fd
           ffmpeg
           bc
+          fastfetch
         ];
       };
     };
