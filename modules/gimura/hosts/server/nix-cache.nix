@@ -24,6 +24,8 @@ in
           nix-cache
         ];
 
+        sops.secrets.gimura-server-nix-cache-key = { };
+
         nix8.nix-cache.secretKeyFile = config.sops.secrets.gimura-server-nix-cache-key.path;
       };
   };
