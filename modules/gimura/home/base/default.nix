@@ -3,13 +3,12 @@ let
   inherit (lib)
     mkDefault
     ;
-  inherit (self.lib)
-    mkDefaultHomeModule
-    ;
 in
 {
   flake.modules.homeManager.gimura-base = {
     imports = with self.modules.homeManager; [
+      base
+
       gimura-zsh
       gimura-git
       gimura-nvf
@@ -18,9 +17,9 @@ in
       gimura-btop
       gimura-sops
       gimura-ssh
-
-      (mkDefaultHomeModule "gimura")
     ];
+
+    nix8.base.username = "gimura";
 
     gimura = {
       zsh.enable = mkDefault true;
