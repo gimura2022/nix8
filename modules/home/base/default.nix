@@ -2,6 +2,7 @@
 let
   inherit (lib)
     mkOption
+    mkDefault
     types
     ;
   inherit (self.lib.constants)
@@ -15,6 +16,10 @@ in
       cfg = config.nix8.base;
     in
     {
+      imports = with self.modules.homeManager; [
+        sops
+      ];
+
       options.nix8.base.username = mkOption {
         type = types.str;
 
@@ -27,11 +32,15 @@ in
         '';
       };
 
-      config.home = {
-        inherit stateVersion;
-        inherit (cfg) username;
+      config = {
+        nix8.sops.enable = mkDefault true;
 
-        homeDirectory = "/home/${cfg.username}";
+        home = {
+          inherit stateVersion;
+          inherit (cfg) username;
+
+          homeDirectory = "/home/${cfg.username}";
+        };
       };
     };
 }

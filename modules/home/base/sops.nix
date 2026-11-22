@@ -9,22 +9,26 @@ let
     ;
 in
 {
-  flake.modules.homeManager.gimura-sops =
+  flake.modules.homeManager.sops =
     { config, ... }:
     let
-      cfg = config.gimura.sops;
+      inherit (config.home)
+        username
+        ;
+
+      cfg = config.nix8.sops;
     in
     {
       imports = [
         inputs.sops-nix.homeManagerModules.sops
       ];
 
-      options.gimura.sops.enable = mkEnableOption "gimura sops";
+      options.nix8.sops.enable = mkEnableOption "sops";
 
       config = mkIf cfg.enable {
         sops = {
-          defaultSopsFile = "${rootDir}/secrets/gimura-user.yaml";
-          age.keyFile = "/var/lib/nix8/keys/gimura-user";
+          defaultSopsFile = "${rootDir}/secrets/${username}-user.yaml";
+          age.keyFile = "/var/lib/nix8/keys/${username}-user";
         };
       };
     };
