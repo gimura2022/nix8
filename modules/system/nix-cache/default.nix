@@ -8,7 +8,7 @@ let
 in
 {
   flake.modules.nixos.nix-cache =
-    { config, ... }:
+    { pkgs, config, ... }:
     let
       cfg = config.nix8.nix-cache;
     in
@@ -28,6 +28,7 @@ in
           inherit (cfg) secretKeyFile;
 
           enable = true;
+          package = pkgs.nix-serve-ng;
         };
       };
     };
