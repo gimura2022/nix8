@@ -16,21 +16,19 @@ in
       base
       russia
       disk
+      server
       git
 
       gimura-base
       gimura-system-user
 
-      gimura-server-disko
+      gimura-server-disk
 
       {
         nix8 = {
           base.hostName = "nixos-server";
 
           git.authorizedKeys = [ sshPublicKey ];
-
-          ssh.enable = true;
-          preservation.enable = false;
         };
 
         nix.gc.automatic = mkForce false;

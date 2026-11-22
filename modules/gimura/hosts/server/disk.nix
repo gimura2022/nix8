@@ -1,5 +1,7 @@
 {
-  flake.modules.nixos.gimura-server-disko = {
+  flake.modules.nixos.gimura-server-disk = {
+    nix8.preservation.enable = false;
+
     disko.devices = {
       disk = {
         one = {
