@@ -19,7 +19,10 @@ in
       gimura-server-nix-cache
 
       {
-        nix8.base.hostName = "nixos-server";
+        nix8 = {
+          base.hostName = "nixos-server";
+          container.host.interface = "enp4s0";
+        };
       }
 
       ./_hardware.nix
