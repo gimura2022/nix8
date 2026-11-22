@@ -15,7 +15,6 @@ in
     modules = with self.modules.nixos; [
       base
       russia
-      disk
       server
       git
 

@@ -1,5 +1,10 @@
+{ self, ... }:
 {
   flake.modules.nixos.gimura-server-disk = {
+    imports = with self.modules.nixos; [
+      disk
+    ];
+
     nix8.preservation.enable = false;
 
     disko.devices = {
