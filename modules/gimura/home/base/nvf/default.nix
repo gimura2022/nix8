@@ -19,7 +19,7 @@ in
     in
     {
       imports = with self.modules.homeManager; [
-        inputs.nvf.homeManagerModules.default
+        inputs.nvf.homeModules.default
 
         gimura-nvf-nvimtree
         gimura-nvf-langs
