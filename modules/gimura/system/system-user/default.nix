@@ -10,12 +10,14 @@ in
       gimura-sops
       gimura-stylix
       gimura-passwords
+      gimura-nix
     ];
 
     gimura = {
       stylix.enable = mkDefault true;
       sops.enable = mkDefault true;
       passwords.enable = mkDefault true;
+      nix.enable = mkDefault true;
 
       base.isWheel = true;
     };
