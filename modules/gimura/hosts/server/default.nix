@@ -20,8 +20,6 @@ in
 
       {
         nix8.base.hostName = "nixos-server";
-
-        networking.firewall.allowedTCPPorts = [ 8000 ];
       }
 
       ./_hardware.nix

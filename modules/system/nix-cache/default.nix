@@ -24,8 +24,6 @@ in
       config = {
         nix.gc.automatic = mkForce false;
 
-        networking.firewall.allowedTCPPorts = [ 5000 ];
-
         services.nix-serve = {
           inherit (cfg) secretKeyFile;
 
