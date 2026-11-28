@@ -23,6 +23,8 @@ in
       config = {
         environment.systemPackages = with pkgs; [ nixos-container ];
 
+        boot.enableContainers = true;
+
         networking.nat = {
           enable = true;
 
