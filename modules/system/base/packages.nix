@@ -19,6 +19,7 @@ in
           unzip
           zip
           wget
+          file
         ];
       };
     };
