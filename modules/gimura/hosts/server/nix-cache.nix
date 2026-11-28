@@ -27,7 +27,12 @@ in
           nix-cache
         ];
 
-        nix8.nix-cache.secretKeyFile = config.sops.secrets.gimura-nix-priv-key.path;
+        nix8.nix-cache = {
+          secretKeyFile = config.sops.secrets.gimura-nix-priv-key.path;
+
+          trustedKeys = [ nixPublicKey ];
+          trustedUsers = [ "gimura" ];
+        };
       };
   };
 }

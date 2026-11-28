@@ -1,12 +1,8 @@
-{ self, lib, ... }:
+{ lib, ... }:
 let
   inherit (lib)
     mkEnableOption
     mkIf
-    mkMerge
-    ;
-  inherit (self.lib.gimura.constants)
-    nixPublicKey
     ;
 in
 {
@@ -18,21 +14,12 @@ in
     {
       options.gimura.nix.enable = mkEnableOption "gimura nix";
 
-      config = mkMerge [
-        (mkIf cfg.enable {
-          nix.settings = {
-            extra-trusted-public-keys = [ nixPublicKey ];
+      config = mkIf (config.gimura.sops.enable && cfg.enable) {
+        sops.secrets.gimura-nix-priv-key = { };
 
-            trusted-users = [ "gimura" ];
-          };
-        })
-        (mkIf config.gimura.sops.enable {
-          sops.secrets.gimura-nix-priv-key = { };
-
-          nix.settings.secret-key-files = [
-            config.sops.secrets.gimura-nix-priv-key.path
-          ];
-        })
-      ];
+        nix.settings.secret-key-files = [
+          config.sops.secrets.gimura-nix-priv-key.path
+        ];
+      };
     };
 }
