@@ -41,6 +41,8 @@ in
       config = mkIf cfg.enable {
         stylix = {
           enable = true;
+          enableReleaseChecks = false;
+
           base16Scheme = "${pkgs.base16-schemes}/share/themes/${cfg.theme}.yaml";
         };
       };

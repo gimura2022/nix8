@@ -39,6 +39,8 @@ in
           inherit stateVersion;
           inherit (cfg) username;
 
+          enableNixpkgsReleaseCheck = false;
+
           homeDirectory = "/home/${cfg.username}";
         };
       };
