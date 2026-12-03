@@ -1,8 +1,5 @@
 { self, inputs, ... }:
 let
-  inherit (self.lib)
-    mkVmWrapper
-    ;
   inherit (inputs.nixpkgs.lib)
     nixosSystem
     ;
@@ -23,9 +20,5 @@ in
 
       ./_hardware.nix
     ];
-  };
-
-  perSystem = { pkgs, ... }: {
-    packages.gimura-vm = mkVmWrapper pkgs self.nixosConfigurations.gimura-vm;
   };
 }
