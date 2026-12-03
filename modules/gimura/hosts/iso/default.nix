@@ -1,8 +1,5 @@
 { self, inputs, ... }:
 let
-  inherit (self.lib)
-    mkIsoWrapper
-    ;
   inherit (inputs.nixpkgs.lib)
     nixosSystem
     ;
@@ -32,9 +29,5 @@ in
 
       ./_hardware.nix
     ];
-  };
-
-  perSystem = { pkgs, ... }: {
-    packages.gimura-iso = mkIsoWrapper pkgs self.nixosConfigurations.gimura-iso;
   };
 }
