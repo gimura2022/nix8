@@ -23,6 +23,8 @@ in
           base.hostName = "nixos-server";
           container.host.interface = "enp4s0";
         };
+
+        time.timeZone = "Europe/Moscow";
       }
 
       ./_hardware.nix

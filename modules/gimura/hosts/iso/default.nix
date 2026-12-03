@@ -26,6 +26,8 @@ in
         };
 
         users.users.gimura.password = "1111";
+
+        time.timeZone = "Europe/Moscow";
       }
 
       ./_hardware.nix

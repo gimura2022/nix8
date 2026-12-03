@@ -16,6 +16,8 @@ in
 
       {
         nix8.base.hostName = "nixos-vm";
+
+        time.timeZone = "Europe/Moscow";
       }
 
       ./_hardware.nix
