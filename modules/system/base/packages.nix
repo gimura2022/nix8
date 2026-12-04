@@ -20,6 +20,7 @@ in
           zip
           wget
           file
+          eject
         ];
       };
     };
