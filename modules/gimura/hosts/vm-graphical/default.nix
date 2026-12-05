@@ -17,7 +17,7 @@ in
       gimura-system-user
 
       {
-        nix8.base.hostName = "nixos-vm-graphical";
+        nix8.base.hostName = "nixos-vm";
 
         time.timeZone = "Europe/Moscow";
       }
