@@ -26,7 +26,7 @@ in
         enable = mkEnableOption "home manager";
 
         users = mkOption {
-          type = types.attrsOf types.anything;
+          type = types.attrsOf types.deferredModule;
 
           description = ''
             Home manager options for specific user.
