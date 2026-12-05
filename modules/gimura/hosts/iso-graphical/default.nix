@@ -1,0 +1,35 @@
+{ self, inputs, ... }:
+let
+  inherit (inputs.nixpkgs.lib)
+    nixosSystem
+    ;
+in
+{
+  flake.nixosConfigurations.gimura-iso-graphical = nixosSystem {
+    modules = with self.modules.nixos; [
+      base
+      russia
+      graphical
+      iso
+
+      gimura-base
+      gimura-graphical
+      gimura-system-user
+
+      {
+        nix8.base.hostName = "nixos-iso";
+
+        gimura = {
+          sops.enable = false;
+          passwords.enable = false;
+        };
+
+        users.users.gimura.password = "1111";
+
+        time.timeZone = "Europe/Moscow";
+      }
+
+      ./_hardware.nix
+    ];
+  };
+}
