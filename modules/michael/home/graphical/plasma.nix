@@ -7,7 +7,7 @@ let
 in
 {
   flake.modules.homeManager.michael-plasma =
-    { config, ... }:
+    { pkgs, config, ... }:
     let
       cfg = config.michael.plasma;
     in
@@ -19,7 +19,11 @@ in
       options.michael.plasma.enable = mkEnableOption "michael plasma";
 
       config = mkIf cfg.enable {
-        programs.plasma.enable = true;
+        programs.plasma = {
+          enable = true;
+
+          workspace.wallpaper = "${pkgs.kdePackages.plasma-workspace-wallpapers}/share/wallpapers/ColdRipple/contents/images/1920x1080.jpg";
+        };
       };
     };
 }
