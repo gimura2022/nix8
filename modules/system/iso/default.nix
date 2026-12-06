@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ self, lib, ... }:
 let
   inherit (lib)
     mkOption
@@ -128,6 +128,10 @@ in
             rm -f .result
             ln -s "$TMPDIR" .result
           '';
+
+        environment.systemPackages = [
+          self.packages.${pkgs.system}.firmware-type
+        ];
 
         nix8.ssh.enable = true;
 
