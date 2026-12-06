@@ -5,13 +5,15 @@ let
     ;
 in
 {
-  flake.nixosConfigurations.netbox-vm = nixosSystem {
+  flake.nixosConfigurations.michael-vm = nixosSystem {
     modules = with self.modules.nixos; [
       base
       russia
+      graphical
       vm
 
       michael-base
+      michael-graphical
       michael-system-user
 
       {
