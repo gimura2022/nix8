@@ -1,6 +1,7 @@
 keys:
   - &gimura-system age16fgycrp4dl45nrurc2av4mwnp48skr3c36ym0j6an0c4g4qlwdhs0gs2f8
   - &gimura-user age16fgycrp4dl45nrurc2av4mwnp48skr3c36ym0j6an0c4g4qlwdhs0gs2f8
+  - &michael-system age1qd82xjh2nkz3flpf2lp0mrr5mh4curmg35v5knkyn6m7pqpxku4q7474vf
 creation_rules:
   - path_regex: secrets/gimura-system.yaml$
     key_groups:
@@ -10,3 +11,7 @@ creation_rules:
     key_groups:
     - age:
       - *gimura-user
+  - path_regex: secrets/michael-system.yaml$
+    key_groups:
+    - age:
+      - *michael-system
