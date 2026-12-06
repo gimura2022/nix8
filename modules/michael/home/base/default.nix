@@ -10,10 +10,14 @@ in
       base
 
       michael-ssh
+      michael-locale
     ];
 
     nix8.base.username = "michael";
 
-    michael.ssh.enable = mkDefault true;
+    michael = {
+      ssh.enable = mkDefault true;
+      locale.enable = mkDefault true;
+    };
   };
 }
