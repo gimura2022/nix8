@@ -17,7 +17,6 @@ in
       imports = with self.modules.nixos; [
         michael-networking
         michael-ssh
-        michael-locale
       ];
 
       options.michael.base.isWheel = mkOption {
@@ -40,7 +39,6 @@ in
         michael = {
           networking.enable = mkDefault true;
           ssh.enable = mkDefault true;
-          locale.enable = mkDefault true;
         };
 
         users.users.michael = {

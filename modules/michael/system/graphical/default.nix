@@ -9,6 +9,7 @@ in
     imports = with self.modules.nixos; [
       michael-sddm
       michael-plasma
+      michael-locale
     ];
 
     nix8.home.users.michael.imports = with self.modules.homeManager; [
@@ -18,6 +19,7 @@ in
     michael = {
       sddm.enable = mkDefault true;
       plasma.enable = mkDefault true;
+      locale.enable = mkDefault true;
     };
 
     users.users.michael.extraGroups = [

@@ -15,10 +15,14 @@ in
       options.michael.locale.enable = mkEnableOption "michael locale";
 
       config = mkIf cfg.enable {
-        i18n.supportedLocales = [
-          "ru_RU.UTF-8/UTF-8"
-          "en_US.UTF-8/UTF-8"
-        ];
+        i18n = {
+          defaultLocale = "ru_RU.UTF-8";
+
+          extraLocales = [
+            "ru_RU.UTF-8/UTF-8"
+            "en_US.UTF-8/UTF-8"
+          ];
+        };
       };
     };
 }
