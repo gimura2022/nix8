@@ -16,21 +16,9 @@ in
 
       config = mkIf cfg.enable {
         services.displayManager = {
-          sddm = {
-            enable = true;
+          plasma-login-manager.enable = true;
 
-            wayland = {
-              enable = true;
-
-              compositor = "kwin";
-            };
-          };
-
-          autoLogin = {
-            enable = true;    
-
-            user = "michael";
-          };
+          autoLogin.user = "michael";
         };
       };
     };
