@@ -15,7 +15,7 @@ in
       options.gimura.stylix.enable = mkEnableOption "gimura stylix";
 
       config = mkIf cfg.enable {
-        nix8.stylix.theme = "catppuccin-mocha";
+        nix8.stylix.base16Theme = "catppuccin-mocha";
       };
     };
 }

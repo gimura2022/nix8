@@ -9,9 +9,10 @@ let
 in
 {
   flake.modules.nixos.stylix =
-    { pkgs, config, ... }:
+    { pkgs, config, options, ... }:
     let
       cfg = config.nix8.stylix;
+      opt = options.nix8.stylix;
     in
     {
       imports = [
@@ -21,29 +22,48 @@ in
       options.nix8.stylix = {
         enable = mkEnableOption "stylix";
 
-        theme = mkOption {
+        base16Theme = mkOption {
           type = types.str;
 
           description = ''
-            Stylix theme that will be applyed to the system.
+            Stylix theme from base16-schemes that will be applyed to the system.
+
+            One of `nix8.stylix.base16Theme' or `nix8.stylix.themeFile' must be set.
           '';
 
           example = "catppuccin-mocha";
+        };
 
-          default = throw ''
-            Stylix theme is not set.
+        themeFile = mkOption {
+          type = types.path;
 
-            Please set `nix8.stylix.theme' to build system configuration.
+          description = ''
+            Stylix theme file that will be applyed to the system.
+
+            One of `nix8.stylix.base16Theme' or `nix8.stylix.themeFile' must be set.
           '';
+
+          example = "\${pkgs.base16-schemes}/share/themes/\${cfg.theme}.yaml";
         };
       };
 
       config = mkIf cfg.enable {
+        assertions = [
+          {
+            assertion = !(opt.base16Theme.isDefined && opt.themeFile.isDefined);
+            message = "Can not set both base16Theme and themeFile";
+          }
+          {
+            assertion = opt.base16Theme.isDefined || opt.themeFile.isDefined;
+            message = "One of base16Theme or themeFile must be set.";
+          }
+        ];
+
         stylix = {
           enable = true;
           enableReleaseChecks = false;
 
-          base16Scheme = "${pkgs.base16-schemes}/share/themes/${cfg.theme}.yaml";
+          base16Scheme = if opt.themeFile.isDefined then cfg.themeFile else "${pkgs.base16-schemes}/share/themes/${cfg.base16Theme}.yaml";
         };
       };
     };
