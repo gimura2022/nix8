@@ -15,7 +15,7 @@ in
       options.michael.stylix.enable = mkEnableOption "michael stylix";
 
       config = mkIf cfg.enable {
-        nix8.stylix.theme = "atelier-dune-light";
+        nix8.stylix.theme = "catppuccin-mocha";
       };
     };
 }
