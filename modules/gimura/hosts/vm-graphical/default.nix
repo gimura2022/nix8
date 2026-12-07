@@ -8,7 +8,6 @@ in
   flake.nixosConfigurations.gimura-vm-graphical = nixosSystem {
     modules = with self.modules.nixos; [
       base
-      russia
       graphical
       vm
 
