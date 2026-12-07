@@ -22,7 +22,7 @@ in
         programs.plasma = {
           enable = true;
 
-          workspace.wallpaper = "${pkgs.kdePackages.plasma-workspace-wallpapers}/share/wallpapers/ColdRipple/contents/images/1920x1080.jpg";
+          workspace.wallpaper = "${pkgs.kdePackages.plasma-workspace-wallpapers}/share/wallpapers/FallenLeaf/contents/images/1920x1080.jpg";
         };
       };
     };

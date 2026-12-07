@@ -15,7 +15,7 @@ in
       options.michael.stylix.enable = mkEnableOption "michael stylix";
 
       config = mkIf cfg.enable {
-        nix8.stylix.themeFile = ./black-metal.yaml;
+        nix8.stylix.themeFile = ./swamp-light.yaml;
       };
     };
 }
