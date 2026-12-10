@@ -10,7 +10,7 @@ let
 in
 {
   flake.modules.homeManager.gimura-ssh =
-    { config, lib, ... }:
+    { config, ... }:
     let
       cfg = config.gimura.ssh;
     in
@@ -20,13 +20,11 @@ in
       config = mkIf cfg.enable {
         sops.secrets.gimura-ssh-private = { };
 
-        home = {
-          file.".ssh/id_ed25519.pub".text = sshPublicKey;
+        nix8.ssh = {
+          enable = true;
 
-          activation.gimura-setup-ssh-private-key = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-            mkdir -p /home/gimura/.ssh
-            ln -sf ${config.sops.secrets.gimura-ssh-private.path} /home/gimura/.ssh/id_ed25519
-          '';
+          publicKey = sshPublicKey;
+          privateKeyFile = config.sops.secrets.gimura-ssh-private.path;
         };
       };
     };

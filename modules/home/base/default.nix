@@ -18,6 +18,7 @@ in
     {
       imports = with self.modules.homeManager; [
         sops
+        ssh
       ];
 
       options.nix8.base.username = mkOption {
@@ -33,7 +34,10 @@ in
       };
 
       config = {
-        nix8.sops.enable = mkDefault true;
+        nix8 = {
+          sops.enable = mkDefault true;
+          ssh.enable = mkDefault false;
+        };
 
         home = {
           inherit stateVersion;
