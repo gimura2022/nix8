@@ -9,6 +9,8 @@ let
 in
 {
   flake.modules.nixos.container-guest = {
+    boot.isContainer = true;
+
     networking.useHostResolvConf = mkForce false;
 
     services.resolved.enable = true;
