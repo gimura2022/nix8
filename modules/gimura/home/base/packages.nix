@@ -20,6 +20,8 @@ in
           ffmpeg
           bc
           pv
+          gcc
+          gnumake
 
           fastfetch
           cpufetch
