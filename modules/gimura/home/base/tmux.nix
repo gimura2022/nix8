@@ -37,7 +37,7 @@ in
 
               set -g pane-border-lines double
 
-              set -ga terminal-overrides ',*256color*:smcup@:rmcup@'
+              set -ga terminal-overrides ',*256color*:smcup@:rmcup@*:sitm=\E[3m'
               set -as terminal-features ",*:RGB"
 
               bind -n M-d detach-client
