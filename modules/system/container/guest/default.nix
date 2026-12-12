@@ -9,7 +9,10 @@ let
 in
 {
   flake.modules.nixos.container-guest = {
-    boot.isContainer = true;
+    boot = {
+      isContainer = true;
+      isNspawnContainer = true;
+    };
 
     networking.useHostResolvConf = mkForce false;
 
