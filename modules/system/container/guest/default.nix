@@ -1,8 +1,5 @@
-{ self, lib, ... }:
+{ self, ... }:
 let
-  inherit (lib)
-    mkForce
-    ;
   inherit (self.lib.constants)
     stateVersion
     ;
@@ -13,10 +10,6 @@ in
       isContainer = true;
       isNspawnContainer = true;
     };
-
-    networking.useHostResolvConf = mkForce false;
-
-    services.resolved.enable = true;
 
     system = { inherit stateVersion; };
   };
