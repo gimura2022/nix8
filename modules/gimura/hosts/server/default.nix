@@ -17,6 +17,7 @@ in
       gimura-server-disk
       gimura-server-git
       gimura-server-nix-cache
+      gimura-server-wg
 
       {
         nix8 = {
