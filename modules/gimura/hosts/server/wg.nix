@@ -6,6 +6,10 @@
       firewall = {
         allowedUDPPorts = [ 51820 ];
         checkReversePath = "loose";
+
+        interfaces.wg0 = {
+          inherit (config.networking.firewall) allowedTCPPorts allowedUDPPorts;
+        };
       };
 
       wg-quick.interfaces.wg0 = {
