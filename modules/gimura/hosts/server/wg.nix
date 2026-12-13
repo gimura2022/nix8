@@ -21,7 +21,7 @@
             allowedIPs = [ "10.10.0.1/32" ];
             endpoint = "62.109.21.174:51820";
 
-            publicKey = "HShEMiWcOod2vvaWhS1SuEmH4hgnRzFsCPARhO3ovDE=";
+            publicKey = "T+6hi0y6+OWWtE9mKmqKJ+7OrY/9Yg2viNlsVo94EU0=";
             persistentKeepalive = 25;
           }
         ];
