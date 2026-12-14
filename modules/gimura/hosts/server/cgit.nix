@@ -7,7 +7,7 @@ let
   inherit (self.lib.gimura.server)
     cgitPort
     ;
-  inherit (lib.gimura.server.constants)
+  inherit (self.lib.gimura.server.constants)
     domain
     ;
 in
