@@ -9,7 +9,7 @@ let
     ;
 in
 {
-  options.lib.gimura.server.nixPublicKey = mkOption {
+  options.flake.lib.gimura.server.nixPublicKey = mkOption {
     type = types.raw;
 
     description = ''
@@ -17,10 +17,10 @@ in
     '';
   };
 
-  config = {
+  config.flake = {
     lib.gimura.server = { inherit nixPublicKey; };
 
-    flake.modules.nixos.gimura-server-nix-cache =
+    modules.nixos.gimura-server-nix-cache =
       { config, ... }:
       {
         imports = with self.modules.nixos; [
