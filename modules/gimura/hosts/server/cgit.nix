@@ -1,8 +1,14 @@
-{ self, lib, config, ... }:
+{ self, lib, ... }:
 let
   inherit (lib)
     mkOption
     types
+    ;
+  inherit (self.lib.gimura.server)
+    cgitPort
+    ;
+  inherit (lib.gimura.server.constants)
+    domain
     ;
 in
 {
@@ -18,7 +24,7 @@ in
     lib.gimura.server.cgitPort = 18080;
 
     modules.nixos.gimura-server-cgit = {
-      networking.firewall.allowedTCPPorts = [ config.lib.gimura.server.cgitPort ];
+      networking.firewall.allowedTCPPorts = [ cgitPort ];
 
       containers.cgit = {
         autoStart = true;
@@ -30,7 +36,7 @@ in
         forwardPorts = [
           {
             containerPort = 80;
-            hostPort = config.lib.gimura.server.cgitPort;
+            hostPort = cgitPort;
             protocol = "tcp";
           }
         ];
@@ -51,7 +57,7 @@ in
 
           networking.firewall.allowedTCPPorts = [ 80 ];
 
-          services.cgit."git.gimura.stranik.dev" = {
+          services.cgit."git.${domain}" = {
             enable = true;
 
             gitHttpBackend.checkExportOkFiles = false;
