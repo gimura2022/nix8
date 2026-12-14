@@ -1,49 +1,67 @@
-{ self, ... }:
+{ self, lib, config, ... }:
+let
+  inherit (lib)
+    mkOption
+    types
+    ;
+in
 {
-  flake.modules.nixos.gimura-server-cgit = {
-    networking.firewall.allowedTCPPorts = [ 18080 ];
+  options.flake.lib.gimura.server.cgitPort = mkOption {
+    type = types.port;
 
-    containers.cgit = {
-      autoStart = true;
-      privateNetwork = true;
+    description = ''
+      Port that will be exposed for cgit.
+    '';
+  };
 
-      hostAddress = "192.168.100.10";
-      localAddress = "192.168.100.11";
+  config.flake = {
+    lib.gimura.server.cgitPort = 18080;
 
-      forwardPorts = [
-        {
-          containerPort = 80;
-          hostPort = 18080;
-          protocol = "tcp";
-        }
-      ];
+    modules.nixos.gimura-server-cgit = {
+      networking.firewall.allowedTCPPorts = [ config.lib.gimura.server.cgitPort ];
 
-      bindMounts = {
-        "/srv/git" = {
-          hostPath = "/srv/git";
-          isReadOnly = true;
-        };
-      };
+      containers.cgit = {
+        autoStart = true;
+        privateNetwork = true;
 
-      config = { pkgs, ... }: {
-        imports = with self.modules.nixos; [
-          container-guest
+        hostAddress = "192.168.100.10";
+        localAddress = "192.168.100.11";
+
+        forwardPorts = [
+          {
+            containerPort = 80;
+            hostPort = config.lib.gimura.server.cgitPort;
+            protocol = "tcp";
+          }
         ];
 
-        environment.systemPackages = with pkgs; [ git ];
+        bindMounts = {
+          "/srv/git" = {
+            hostPath = "/srv/git";
+            isReadOnly = true;
+          };
+        };
 
-        networking.firewall.allowedTCPPorts = [ 80 ];
+        config = { pkgs, ... }: {
+          imports = with self.modules.nixos; [
+            container-guest
+          ];
 
-        services.cgit."git.gimura.stranik.dev" = {
-          enable = true;
+          environment.systemPackages = with pkgs; [ git ];
 
-          gitHttpBackend.checkExportOkFiles = false;
+          networking.firewall.allowedTCPPorts = [ 80 ];
 
-          repos.nix8 = {
-            desc = "Nixos configuration.";
-            owner = "gimura";
+          services.cgit."git.gimura.stranik.dev" = {
+            enable = true;
 
-            path = "/srv/git/nix8.git";
+            gitHttpBackend.checkExportOkFiles = false;
+
+            repos.nix8 = {
+              desc = "Nixos configuration.";
+              owner = "gimura";
+
+              path = "/srv/git/nix8.git";
+            };
           };
         };
       };
