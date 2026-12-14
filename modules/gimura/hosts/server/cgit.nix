@@ -41,6 +41,8 @@
 
           repos.nix8 = {
             desc = "Nixos configuration.";
+            owner = "gimura";
+
             path = "/srv/git/nix8.git";
           };
         };
