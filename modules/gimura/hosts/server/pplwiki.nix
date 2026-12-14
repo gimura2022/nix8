@@ -7,6 +7,9 @@ let
   inherit (self.lib.gimura.server)
     pplwikiPort
     ;
+  inherit (self.lib.gimura.server.constants)
+    domain
+    ;
 in
 {
   options.flake.lib.gimura.server.pplwikiPort = mkOption {
@@ -20,7 +23,9 @@ in
   config.flake = {
     lib.gimura.server.pplwikiPort = 28080;
 
-    modules.nixos.gimura-server-pplwiki = {
+    modules.nixos.gimura-server-pplwiki = { config, ... }: {
+      sops.secrets.gimura-server-pplwiki-admin-password = { };
+
       networking.firewall.allowedTCPPorts = [ pplwikiPort ];
 
       containers.pplwiki = {
@@ -38,6 +43,17 @@ in
           }
         ];
 
+        bindMounts =
+          let
+            secretPath = config.sops.secrets.gimura-server-pplwiki-admin-password.path;
+          in
+          {
+            ${secretPath} = {
+              hostPath = secretPath;
+              isReadOnly = true;
+            };
+          };
+
         config = { pkgs, ... }: {
           imports = with self.modules.nixos; [
             container-guest
@@ -48,11 +64,15 @@ in
           services.mediawiki = {
             enable = true;
 
-            name = "Unofficial_Pepeland_Wiki";
+            name = "PPLWiki";
 
-            extensions.TemplateStyles = pkgs.fetchzip {
-              url = "https://extdist.wmflabs.org/dist/extensions/TemplateStyles-REL1_40-c639c7a.tar.gz";
-              hash = "sha256-YBL0Cs4hDSNnoutNJSJBdLsv9zFWVkzo7m5osph8QiY=";
+            database.type = "postgres";
+
+            passwordFile = config.sops.secrets.gimura-server-pplwiki-admin-password.path;
+
+            httpd.virtualHost = {
+              hostName = "pplwiki.${domain}";
+              adminAddr = "admin@pplwiki.${domain}";
             };
           };
         };
