@@ -15,8 +15,10 @@
 
         networking.firewall.allowedTCPPorts = [ 80 ];
 
-        services.cgit = {
+        services.cgit.gimura = {
           enable = true;
+
+          gitHttpBackend.checkExportOkFiles = false;
 
           repos.nix8 = {
             desc = "Nixos configuration.";
