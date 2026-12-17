@@ -24,10 +24,10 @@ in
       { config, ... }:
       {
         imports = with self.modules.nixos; [
-          nix-cache
+          server-nix-cache
         ];
 
-        nix8.nix-cache = {
+        nix8.server.nix-cache = {
           secretKeyFile = config.sops.secrets.gimura-nix-priv-key.path;
 
           trustedKeys = [ nixPublicKey ];

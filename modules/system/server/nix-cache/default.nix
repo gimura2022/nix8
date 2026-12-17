@@ -7,13 +7,13 @@ let
     ;
 in
 {
-  flake.modules.nixos.nix-cache =
+  flake.modules.nixos.server-nix-cache =
     { pkgs, config, ... }:
     let
-      cfg = config.nix8.nix-cache;
+      cfg = config.nix8.server.nix-cache;
     in
     {
-      options.nix8.nix-cache = {
+      options.nix8.server.nix-cache = {
         secretKeyFile = mkOption {
           type = types.str;
 
