@@ -6,13 +6,13 @@ let
     ;
 in
 {
-  flake.modules.nixos.git =
+  flake.modules.nixos.server-git =
     { pkgs, config, ... }:
     let
-      cfg = config.nix8.git;
+      cfg = config.nix8.server.git;
     in
     {
-      options.nix8.git.authorizedKeys = mkOption {
+      options.nix8.server.git.authorizedKeys = mkOption {
         type = types.listOf types.str;
 
         description = ''

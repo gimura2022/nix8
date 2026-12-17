@@ -7,9 +7,9 @@ in
 {
   flake.modules.nixos.gimura-server-git = {
     imports = with self.modules.nixos; [
-      git
+      server-git
     ];
 
-    nix8.git.authorizedKeys = [ sshPublicKey ];
+    nix8.server.git.authorizedKeys = [ sshPublicKey ];
   };
 }
