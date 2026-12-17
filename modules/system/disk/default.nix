@@ -15,8 +15,12 @@ in
       inputs.disko.nixosModules.disko
 
       preservation
+      tmp
     ];
 
-    nix8.preservation.enable = mkDefault true;
+    nix8 = {
+      preservation.enable = mkDefault true;
+      tmp.enable = mkDefault true;
+    };
   };
 }
