@@ -41,11 +41,9 @@ in
           }
         ];
 
-        bindMounts = {
-          "/srv/git" = {
-            hostPath = "/srv/git";
-            isReadOnly = true;
-          };
+        bindMounts."/srv/git" = {
+          hostPath = "/srv/git";
+          isReadOnly = true;
         };
 
         config = { pkgs, ... }: {

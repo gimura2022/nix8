@@ -19,7 +19,7 @@ in
 
         privateKeyFile = mkOption {
           type = types.path;
-          
+
           description = ''
             File in target system that contains private ssh key.
           '';
@@ -27,7 +27,7 @@ in
 
         publicKey = mkOption {
           type = types.str;
-          
+
           description = ''
             Ssh public key for user.
           '';

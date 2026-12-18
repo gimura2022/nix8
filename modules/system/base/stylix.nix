@@ -9,7 +9,12 @@ let
 in
 {
   flake.modules.nixos.stylix =
-    { pkgs, config, options, ... }:
+    {
+      pkgs,
+      config,
+      options,
+      ...
+    }:
     let
       cfg = config.nix8.stylix;
       opt = options.nix8.stylix;
@@ -63,7 +68,11 @@ in
           enable = true;
           enableReleaseChecks = false;
 
-          base16Scheme = if opt.themeFile.isDefined then cfg.themeFile else "${pkgs.base16-schemes}/share/themes/${cfg.base16Theme}.yaml";
+          base16Scheme =
+            if opt.themeFile.isDefined then
+              cfg.themeFile
+            else
+              "${pkgs.base16-schemes}/share/themes/${cfg.base16Theme}.yaml";
         };
       };
     };

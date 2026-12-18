@@ -26,7 +26,10 @@ in
               xdg-desktop-portal-gtk
             ];
 
-            config.common.default = [ "kde" "gtk" ];
+            config.common.default = [
+              "kde"
+              "gtk"
+            ];
           };
         };
       };
