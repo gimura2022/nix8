@@ -19,7 +19,6 @@ in
       gimura-server-nix-cache
       gimura-server-wg
       gimura-server-cgit
-      gimura-server-pplwiki
 
       {
         nix8 = {
