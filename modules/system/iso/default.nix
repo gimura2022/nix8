@@ -138,6 +138,8 @@ in
         image.baseName = mkForce "nix8-live";
 
         isoImage = {
+          grubTheme = config.boot.loader.grub.theme;
+
           makeEfiBootable = true;
           makeUsbBootable = true;
         };
