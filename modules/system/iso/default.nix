@@ -130,7 +130,7 @@ in
           '';
 
         environment.systemPackages = [
-          self.packages.${pkgs.stdenv.hostPlatform.system}.firmware-type
+          self.packages.${pkgs.stdenv.hostPlatform.system}.nix8-firmware-type
         ];
 
         nix8.ssh.enable = true;
