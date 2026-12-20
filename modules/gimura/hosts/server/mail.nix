@@ -26,7 +26,7 @@ in
     modules.nixos.gimura-server-mail = { config, ... }: {
       sops.secrets.gimura-server-gimura-mailbox-password = { };
 
-      networking.firewall.allowedTCPPorts = [ mailPort ];
+      networking.firewall.allowedTCPPorts = [ 25 mailPort ];
 
       containers.mail = {
         autoStart = true;
@@ -39,6 +39,11 @@ in
           {
             containerPort = 80;
             hostPort = mailPort;
+            protocol = "tcp";
+          }
+          {
+            containerPort = 25;
+            hostPort = 25;
             protocol = "tcp";
           }
         ];
@@ -61,7 +66,7 @@ in
             container-guest
           ];
 
-          networking.firewall.allowedTCPPorts = [ 80 ];
+          networking.firewall.allowedTCPPorts = [ 25 80 ];
 
           security.acme.acceptTerms = true;
 
@@ -81,7 +86,7 @@ in
             fqdn = "mail.${domain}";
             domains = [ domain ];
 
-            x509.useACMEHost = config.mailserver.fqdn;
+            x509.useACMEHost = "mail.${domain}";
 
             stateVersion = 5;
 
