@@ -1,4 +1,4 @@
-{ self, lib, ... }:
+{ self, inputs, lib, ... }:
 let
   inherit (lib)
     mkOption
@@ -56,6 +56,8 @@ in
 
         config = {
           imports = with self.modules.nixos; [
+            inputs.nixos-mailserver.nixosModules.default
+
             container-guest
           ];
 
