@@ -81,6 +81,8 @@ in
             fqdn = "mail.${domain}";
             domains = [ domain ];
 
+            x509.useACMEHost = config.mailserver.fqdn;
+
             stateVersion = 5;
 
             accounts."gimura@${domain}".hashedPasswordFile = config.sops.secrets.gimura-server-gimura-mailbox-password.path;
