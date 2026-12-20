@@ -65,10 +65,14 @@ in
 
           security.acme.acceptTerms = true;
 
-          services.nginx = {
-            enable = true;
+          services = {
+            nginx = {
+              enable = true;
 
-            virtualHosts."mail.${domain}".enableACME = true;
+              virtualHosts."mail.${domain}".enableACME = true;
+            };
+
+            unbound.enable = true;
           };
 
           mailserver = {
