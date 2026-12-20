@@ -21,7 +21,7 @@ in
   };
 
   config.flake = {
-    lib.gimura.server.mailPort = 22825;
+    lib.gimura.server.mailPort = 28080;
 
     modules.nixos.gimura-server-mail = { config, ... }: {
       sops.secrets.gimura-server-gimura-mailbox-password = { };
@@ -37,7 +37,7 @@ in
 
         forwardPorts = [
           {
-            containerPort = 25;
+            containerPort = 80;
             hostPort = mailPort;
             protocol = "tcp";
           }
@@ -61,7 +61,15 @@ in
             container-guest
           ];
 
-          networking.firewall.allowedTCPPorts = [ 25 ];
+          networking.firewall.allowedTCPPorts = [ 80 ];
+
+          security.acme.acceptTerms = true;
+
+          services.nginx = {
+            enable = true;
+
+            virtualHosts."mail.${domain}".enableACME = true;
+          };
 
           mailserver = {
             enable = true;
