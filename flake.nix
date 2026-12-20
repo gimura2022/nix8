@@ -51,6 +51,11 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    nixos-mailserver = {
+      url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nvf.url = "github:notashelf/nvf";
     preservation.url = "github:nix-community/preservation";
 

@@ -23,15 +23,17 @@ in
   config.flake = {
     lib.gimura.server.mailPort = 22825;
 
-    modules.nixos.gimura-server-postfix = {
+    modules.nixos.gimura-server-mail = { config, ... }: {
+      sops.secrets.gimura-server-gimura-mailbox-password = { };
+
       networking.firewall.allowedTCPPorts = [ mailPort ];
 
       containers.mail = {
         autoStart = true;
         privateNetwork = true;
 
-        hostAddress = "192.168.100.12";
-        localAddress = "192.168.100.13";
+        hostAddress = "192.168.101.10";
+        localAddress = "192.168.101.11";
 
         forwardPorts = [
           {
@@ -41,6 +43,17 @@ in
           }
         ];
 
+        bindMounts =
+          let
+            gimuraPasswordSecretPath = config.sops.secrets.gimura-server-gimura-mailbox-password.path;
+          in
+          {
+            ${gimuraPasswordSecretPath} = {
+              hostPath = gimuraPasswordSecretPath;
+              isReadOnly = true;
+            };
+          };
+
         config = {
           imports = with self.modules.nixos; [
             container-guest
@@ -48,14 +61,15 @@ in
 
           networking.firewall.allowedTCPPorts = [ 25 ];
 
-          services.postfix = {
-            inherit domain;
-
+          mailserver = {
             enable = true;
-            enableSubmission = true;
-            enableSubmissions = true;
 
-            hostname = "mail.${domain}";
+            fqdn = "mail.${domain}";
+            domains = [ domain ];
+
+            stateVersion = 5;
+
+            accounts."gimura@${domain}".hashedPasswordFile = config.sops.secrets.gimura-server-gimura-mailbox-password.path;
           };
         };
       };
