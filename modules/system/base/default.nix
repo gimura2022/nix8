@@ -26,6 +26,7 @@ in
         sops
         ssh
         packages
+        source
       ];
 
       options.nix8.base.hostName = mkOption {
@@ -53,6 +54,7 @@ in
           sops.enable = mkDefault false;
           ssh.enable = mkDefault false;
           packages.enable = mkDefault true;
+          source.enable = mkDefault true;
         };
 
         users.mutableUsers = false;

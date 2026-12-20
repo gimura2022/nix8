@@ -30,11 +30,6 @@ in
             dates = "weekly";
             options = "--delete-older-than 5d";
           };
-
-          registry.nix8.to = {
-            type = "path";
-            path = "/etc/nix8";
-          };
         };
       };
     };
