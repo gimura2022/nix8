@@ -20,21 +20,35 @@ in
         gimura-ssh
       ];
 
-      options.gimura.base.isWheel = mkOption {
-        type = types.bool;
+      options.gimura.base = {
+        isWheel = mkOption {
+          type = types.bool;
 
-        description = ''
-          Is gimura user in wheel group or not.
-        '';
+          description = ''
+            Is gimura user in wheel group or not.
+          '';
+        };
+
+        isConfigSourceEditor = mkOption {
+          type = types.bool;
+
+          description = ''
+            Is gimura user in wheel group or not.
+          '';
+        };
       };
 
       config = {
-        nix8.home = {
-          enable = true;
+        nix8 = {
+          source.editors = [ "gimura" ];
 
-          users.gimura.imports = with self.modules.homeManager; [
-            gimura-base
-          ];
+          home = {
+            enable = true;
+
+            users.gimura.imports = with self.modules.homeManager; [
+              gimura-base
+            ];
+          };
         };
 
         gimura = {

@@ -19,7 +19,10 @@ in
       passwords.enable = mkDefault true;
       nix.enable = mkDefault true;
 
-      base.isWheel = true;
+      base = {
+        isWheel = true;
+        isConfigSourceEditor = true;
+      };
     };
   };
 }
