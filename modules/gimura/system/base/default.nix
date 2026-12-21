@@ -56,7 +56,7 @@ in
         users.users.gimura = {
           isNormalUser = true;
 
-          extraGroups = (optional cfg.isWheel [ "wheel" ]) ++ (optional cfg.isConfigSourceEditor [ "source" ]);
+          extraGroups = (optional cfg.isWheel "wheel") ++ (optional cfg.isConfigSourceEditor "source");
         };
       };
     };
