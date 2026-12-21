@@ -3,7 +3,7 @@ let
   inherit (lib)
     mkOption
     mkDefault
-    optionals
+    optional
     types
     ;
 in
@@ -39,16 +39,12 @@ in
       };
 
       config = {
-        nix8 = {
-          source.editors = [ "gimura" ];
+        nix8.home = {
+          enable = true;
 
-          home = {
-            enable = true;
-
-            users.gimura.imports = with self.modules.homeManager; [
-              gimura-base
-            ];
-          };
+          users.gimura.imports = with self.modules.homeManager; [
+            gimura-base
+          ];
         };
 
         gimura = {
@@ -60,9 +56,7 @@ in
         users.users.gimura = {
           isNormalUser = true;
 
-          extraGroups = optionals cfg.isWheel [
-            "wheel"
-          ];
+          extraGroups = (optional cfg.isWheel [ "wheel" ]) ++ (optional cfg.isConfigSourceEditor [ "source" ]);
         };
       };
     };
