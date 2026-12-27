@@ -92,7 +92,7 @@ in
           "true"
         ];
 
-        deps = fetcherDependenciesOf mapAttrs (n: v: v.packages) inputs;
+        deps = fetcherDependenciesOf (mapAttrs (n: v: v.packages) inputs);
       };
   };
 }
