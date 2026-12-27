@@ -12,6 +12,7 @@ let
     mapAttrs
     mapAttrsToList
     addErrorContext
+    const
     optional
     optionals
     types
@@ -29,6 +30,26 @@ in
   config.flake.lib.scripts.find-sources =
     system:
     let
+      uniqueFilesOf =
+        expr:
+        map (x: x.file) (genericClosure {
+          startSet = map (file: {
+            key = with file; (if type == null then "" else type + "+") + hash;
+            inherit file;
+          }) (filesOf expr);
+          operator = const [ ];
+        });
+
+      filesOf =
+        expr:
+        map (drv: {
+          urls = drv.urls or [ drv.url ];
+          hash = drv.outputHash;
+          isPatch = (drv ? postFetch && drv.postFetch != "");
+          type = drv.outputHashAlgo;
+          name = drv.name;
+        }) (fetcherDependenciesOf expr);
+
       fetcherDependenciesOf = expr: filter isFixedOutputDrv (dependenciesOf expr);
 
       isFixedOutputDrv = drv: (drv.outputHash or "") != "";
@@ -92,5 +113,5 @@ in
 
       canEval = val: (builtins.tryEval val).success;
     in
-    fetcherDependenciesOf (mapAttrs (n: v: v.packages.${system} or { }) inputs);
+    uniqueFilesOf (mapAttrs (n: v: v.packages.${system} or { }) inputs);
 }
