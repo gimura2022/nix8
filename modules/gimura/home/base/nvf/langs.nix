@@ -8,6 +8,7 @@ let
     mkLangHomeModule
     mkLangHomeModule'
     smallIndent
+    mediumIndent
     hugeIndent
     ;
 in
@@ -25,6 +26,7 @@ in
           indentConf = hugeIndent;
         })
         (mkLangHomeModule "nix" smallIndent)
+        (mkLangHomeModule "python" mediumIndent)
       ];
 
       options.gimura.nvf.langs.enable = mkEnableOption "gimura nvf langs";
